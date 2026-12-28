@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { Brain, Mail, MapPin, Phone, Users } from "lucide-react";
+import { Brain, ExternalLink, MapPin, Users } from "lucide-react";
 
-const CONTACT_EMAIL = "hello@dron.ai";
-const CONTACT_PHONE = "+91 98765 43210";
+const REPO_URL = "https://github.com/Dron-AI-Org/dron_ai";
 const PROJECT_TEAM = "Suruchi Jha, Aman Sharma, Rohan Jha";
 const PROJECT_ADDRESS = [
   "Dron AI, Knowledge Park III",
@@ -72,7 +71,7 @@ function InstagramIcon({ className }: IconProps) {
 }
 
 const SOCIAL_LINKS = [
-  { label: "GitHub", href: "https://github.com/MakeUCode/dron_ai.git", Icon: GitHubIcon },
+  { label: "GitHub", href: "https://github.com/Dron-AI-Org/dron_ai", Icon: GitHubIcon },
   { label: "LinkedIn", href: "https://linkedin.com/in/rohanjha9260", Icon: LinkedInIcon },
   { label: "X", href: "https://x.com/rohanjha9260", Icon: XIcon },
   {
@@ -128,21 +127,18 @@ export function LandingFooter() {
             <ul className="mt-2 space-y-1 text-sm">
               <li>
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-slate-700 transition-colors hover:text-emerald-700"
                 >
-                  <Mail className="h-4 w-4 text-emerald-600" />
-                  {CONTACT_EMAIL}
+                  <GitHubIcon className="h-4 w-4 text-emerald-600" />
+                  github.com/Dron-AI-Org/dron_ai
+                  <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
                 </a>
               </li>
-              <li>
-                <a
-                  href={`tel:${CONTACT_PHONE.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center gap-2 text-slate-700 transition-colors hover:text-emerald-700"
-                >
-                  <Phone className="h-4 w-4 text-emerald-600" />
-                  {CONTACT_PHONE}
-                </a>
+              <li className="text-xs text-slate-500">
+                Open issues or view documentation on GitHub.
               </li>
             </ul>
 

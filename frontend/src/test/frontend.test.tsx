@@ -24,12 +24,23 @@ vi.mock("next/navigation", () => ({
 
 describe("Dron-AI Frontend", () => {
   it("renders landing page and checks API health", async () => {
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
-      new Response(JSON.stringify({ status: "ok" }), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      })
-    );
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const url = String(input);
+      if (url.includes("/career-paths")) {
+        return Promise.resolve(
+          new Response(JSON.stringify({ success: true, paths: [] }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
+      }
+      return Promise.resolve(
+        new Response(JSON.stringify({ status: "ok" }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        })
+      );
+    });
 
     render(
       <Providers>
@@ -37,7 +48,11 @@ describe("Dron-AI Frontend", () => {
       </Providers>
     );
 
-    expect(screen.getByText(/Quantify your placement readiness/i)).toBeInTheDocument();
+    expect(screen.getByText(/Turn Your College Journey/i)).toBeInTheDocument();
+    expect(screen.getByText("See Your Placement Readiness in Seconds")).toBeInTheDocument();
+    expect(screen.getByText("How It Works")).toBeInTheDocument();
+    expect(screen.getByText("7 Curated Engineering Roadmaps")).toBeInTheDocument();
+    expect(screen.getByText("Frequently Asked Questions")).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText("System On")).toBeInTheDocument());
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
     expect(screen.getByText("Get in Touch")).toBeInTheDocument();
