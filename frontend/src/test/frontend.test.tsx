@@ -38,7 +38,11 @@ describe("Dron-AI Frontend", () => {
     );
 
     expect(screen.getByText(/Quantify your placement readiness/i)).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByText("API Online")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("System On")).toBeInTheDocument());
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    expect(screen.getByText("Get in Touch")).toBeInTheDocument();
+    expect(screen.getByText(/trademarks of Dron AI/i)).toBeInTheDocument();
+    expect(screen.getByText(/Suruchi Jha, Aman Sharma, Rohan Jha/i)).toBeInTheDocument();
   });
 
   it("switches login/register tabs and submits credentials with cookies", async () => {

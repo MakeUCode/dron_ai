@@ -15,6 +15,7 @@ import {
   Sun,
   TrendingUp,
 } from "lucide-react";
+import { LandingFooter } from "@/components/LandingFooter";
 import { api } from "@/lib/api";
 import { useTheme } from "@/lib/theme";
 
@@ -82,7 +83,7 @@ export default function HomePage() {
             <CheckCircle2
               className={`h-3.5 w-3.5 ${health.isSuccess ? "text-emerald-600" : "text-amber-500"}`}
             />
-            {health.isSuccess ? "API Online" : health.isLoading ? "Checking API..." : "API Offline"}
+            {health.isSuccess ? "System On" : health.isLoading ? "Checking System..." : "System Off"}
           </span>
           <Link
             href="/login"
@@ -205,6 +206,8 @@ export default function HomePage() {
           })}
         </section>
       </main>
+
+      <LandingFooter />
     </div>
   );
 }
